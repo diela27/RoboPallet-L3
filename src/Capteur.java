@@ -37,7 +37,7 @@ public class Capteur {
     /**
      * Lit la distance courante mesurée par le capteur.
      *
-     * @return la distance mesurée. Attention : leJOS renvoie des MÈTRES
+     * retourne la distance mesurée. leJOS renvoie des MÈTRES
      *         (par exemple 0.45 pour 45 cm). Si le capteur ne voit rien
      *         (hors de portée), la valeur peut être Infinity.
      */
