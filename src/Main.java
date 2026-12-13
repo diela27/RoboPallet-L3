@@ -1,59 +1,22 @@
-import java.util.ArrayList;
-import java.io.FileWriter;
-import java.io.BufferedWriter;
-import java.io.IOException;
-import lejos.hardware.Button;
+import lejos.utility.Delay;
 
 public class Main {
 
     public static void main(String[] args) {
-
-        Robot r = new Robot();
+        Robot robot = new Robot();
 
         try {
-            System.out.println("Debut du scan");
+            System.out.println("ROBOT PRET");
+            System.out.println("DEMARRAGE AUTOMATIQUE DANS 3 SECONDES");
+            Delay.msDelay(3000);
 
-     
-            ArrayList<Mesure> mesures = r.scanner();
-
-            System.out.println("Scan termine");
-            System.out.println("Nombre de mesures : " + mesures.size());
-
-    
-            BufferedWriter fichier = new BufferedWriter(
-                new FileWriter("./mesures.csv")
-            );
-
-            fichier.write("Angle;Distance");
-            fichier.newLine();
-
-            
-            for (Mesure m : mesures) {
-
-                fichier.write(
-                    m.getAngle() + ";" + m.getDistance()
-                );
-
-                fichier.newLine();
-            }
-
-          
-            fichier.close();
-
-            System.out.println("Fichier enregistre");
-            System.out.println("Nom : mesures.csv");
-
-            while (!Button.ESCAPE.isDown()) {
-            }
-
-        } catch (IOException e) {
-
-            System.out.println("Erreur fichier : " + e.getMessage());
+            int nombre = robot.ramasserTout();
+            System.out.println("MISSION TERMINEE : " + nombre + " PALET(S)");
 
         } finally {
-
-            r.stop();
-            r.fermerCapteur();
-        }//hhg
+            robot.fermer();
+            System.out.println("MOTEURS ET CAPTEURS FERMES");
+        }
     }
 }
+//j

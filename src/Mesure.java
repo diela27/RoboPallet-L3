@@ -1,4 +1,6 @@
+
 public class Mesure {
+
     private float angle;
     private float distance;
 
@@ -15,4 +17,4 @@ public class Mesure {
         return distance;
     }
 }
-//gl
+//s
