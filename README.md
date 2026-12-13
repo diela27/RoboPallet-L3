@@ -14,15 +14,15 @@ Ce projet consiste à concevoir le cerveau logiciel du robot mobile autonome **E
 
 ## Les 5 documents du projet
 
-Tous les livrables sont centralisés dans le dossier [`docs/`](docs/) du dépôt :
+Tous les documents sont centralisés dans le dossier [`Rendu-final/`](Rendu-final/) du dépôt :
 
 | N° | Document | Description | Accès direct |
 | :--- | :--- | :--- | :--- |
-| **1** | **Cahier des charges** | Besoins, spécifications fonctionnelles, contraintes du terrain et du matériel | [Ouvrir le document](docs/01_cahier_des_charges.pdf) |
-| **2** | **Plan de développement** | Organisation de l'équipe, découpage des tâches et planning de réalisation | [Ouvrir le document](docs/02_plan_de_developpement.pdf) |
-| **3** | **Plan de tests** | Scénarios de validation, essais capteurs/mouvements et critères de réussite | [Ouvrir le document](docs/03_plan_de_tests.pdf) |
-| **4** | **Documentation interne + code source** | Architecture des classes Java / leJOS (`src/`) et explication technique du code | [Ouvrir le dossier](src/) |
-| **5** | **Rapport de projet** | Synthèse complète, analyse du règlement, stratégie d'inversion de trajet et bilan | [Ouvrir le document](docs/05_rapport_de_projet.pdf) |
+| **1** | **Cahier des charges** | Besoins, spécifications fonctionnelles, contraintes du terrain et du matériel | [Ouvrir le document](Rendu-final/01_cahier_des_charges.pdf) |
+| **2** | **Plan de développement** | Organisation de l'équipe, découpage des tâches et planning de réalisation | [Ouvrir le document](Rendu-final/02_plan_de_developpement.pdf) |
+| **3** | **Plan de tests** | Scénarios de validation, essais capteurs/mouvements et critères de réussite | [Ouvrir le document](Rendu-final/03_plan_de_tests.pdf) |
+| **4** | **Documentation interne + code source** | Architecture des classes Java / leJOS (`src/`) et explication technique du code | [Ouvrir le document](Rendu-final/04_documentation_interne_code_source.pdf) |
+| **5** | **Rapport de projet** | Synthèse complète, analyse du règlement, stratégie d'inversion de trajet et bilan | [Ouvrir le document](Rendu-final/05_rapport_de_projet.pdf) |
 
 ---
 
@@ -85,7 +85,7 @@ EV effectue un balayage frontal de 160° (de -80° à +80°) à l'aide de son ca
 ## Organisation du dépôt Git
 
 * `README.md` : Page d'accueil et présentation du projet
-* `docs/` : Les 5 documents du projet
+* `Rendu-final/` : Les 5 documents du projet centralisés
 * `src/` : Code source Java (leJOS EV3)
 * `data/` : Fichiers de mesures des scans (`scan1.csv`, `scan2.csv`...)
 
