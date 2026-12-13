@@ -137,7 +137,7 @@ public class Mouvement {
     public void arreterRotationScan() {
         stoproue();
     }
-//
+//ll
     public void tournerGaucheDegres(float degres, float tourComplet) {
         tournerGaucheDegres(degres, tourComplet, VITESSE_ROTATION_DEFAUT);
     }

@@ -32,7 +32,7 @@ public class FirstApp {
                     LCD.drawString("Mesure invalide", 0, 4);
 
                 } else {
-//k
+//kt
                     int cm = Math.round(distance * 100);
 
                     LCD.drawString(cm + " cm", 0, 4);

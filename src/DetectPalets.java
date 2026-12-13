@@ -23,7 +23,7 @@ public class DetectPalets {
             && distance <= DISTANCE_MAX;
     }
 
-    //j
+    //ji
     private static ArrayList<float[]> construireGroupes(
             ArrayList<Mesure> mesures) {
 

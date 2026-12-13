@@ -17,7 +17,7 @@ public class CalibrerBras {
             System.out.println("puis ENTER");
             Button.ENTER.waitForPressAndRelease();
 
-            bras.resetTachoCount();//i
+            bras.resetTachoCount();//ip
 
             System.out.println("2) Bras OUVERT");
             System.out.println("comme voulu, ENTER");

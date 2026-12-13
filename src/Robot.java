@@ -1246,7 +1246,7 @@ public class Robot {
             brasOuvert = false;
         }
     }
-//j
+//jj
     private boolean visiterCible(Cible c) {
 
         murDetecte = false;

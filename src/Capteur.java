@@ -44,7 +44,7 @@ public class Capteur {
     public boolean estTouche() {
         modeTactile.fetchSample(mesureTactile, 0);
         return mesureTactile[0] > 0.5f;
-    }//
+    }//o
 
     public int getCouleurID() {
         modeCouleur.fetchSample(mesureCouleur, 0);

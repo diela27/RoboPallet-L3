@@ -25,7 +25,7 @@ public class Position {
     public void tourner(float degres) {
 
         cap += degres;
-//
+//hh
         while (cap > 180.0f) {
             cap -= 360.0f;
         }
