@@ -2,6 +2,9 @@
 
 > **Projet universitaire de robotique autonome (Université Grenoble Alpes — 2026-2027)**  
 > **Encadrant :** Damien Pellier  
+Professor of Computer Science at Université Grenoble Alpes
+Laboratory of Computer Science of Grenoble (LIG) – UMR 5217
+Head of the Marvin Research Team
 > **Équipe :** SOW Mohamed, GATEKA Aella Sania Stephy, FALL Mohamed, ISHIMWE Diela, KANAKIMANA Lys Leilla
 
 ---
