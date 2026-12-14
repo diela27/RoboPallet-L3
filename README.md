@@ -1,6 +1,6 @@
 # 🤖 Ramasseur autonome de palets — Robot EV
 
-> **Projet universitaire de robotique autonome (Université Grenoble Alpes — 2025-2026)**  
+> **Projet universitaire de robotique autonome (Université Grenoble Alpes — 2026-2027)**  
 > **Encadrant :** Damien Pellier  
 > **Équipe :** SOW Mohamed, GATEKA Aella Sania Stephy, FALL Mohamed, ISHIMWE Diela, KANAKIMANA Lys Leilla
 
