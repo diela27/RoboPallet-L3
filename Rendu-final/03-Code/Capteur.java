@@ -17,12 +17,12 @@ public class Capteur {
     private EV3TouchSensor tactile;
     private EV3ColorSensor couleur;
 
-    // Déclaration des modes de lecture des différents capteurs
+    // Modes de lecture des capteurs (ce qu'on veut mesurer avec chacun)
     private SampleProvider modeDistance;
     private SampleProvider modeTactile;
     private SampleProvider modeCouleur;
 
-    // Tableaux permettant de stocker les valeurs mesurées
+    // Tableaux où on stocke les valeurs mesurées
     private float[] mesureDistance;
     private float[] mesureTactile;
     private float[] mesureCouleur;
@@ -116,54 +116,76 @@ public class Capteur {
         couleur.close();
     }
 }
-
+// Tableaux où on stocke les valeurs mesurées
+    private float[] mesureDistance;
     private float[] mesureTactile;
     private float[] mesureCouleur;
 
+// Constructeur : initialise et configure les capteurs du robot
     public Capteur() {
+  // Capteur ultrason branché sur le port S4
         ultrason = new EV3UltrasonicSensor(SensorPort.S4);
+ // Capteur tactile branché sur le port S2   
         tactile = new EV3TouchSensor(SensorPort.S2);
+ // Capteur de couleur branché sur le port S1   
         couleur = new EV3ColorSensor(SensorPort.S1);
-
+        
+// Le capteur ultrason va mesurer une distance
         modeDistance = ultrason.getDistanceMode();
+// Le capteur tactile va détecter un contact
         modeTactile = tactile.getTouchMode();
+// Le capteur de couleur va renvoyer un numéro de couleur    
         modeCouleur = couleur.getColorIDMode();
-
+        
+// On crée chaque tableau à la bonne taille selon le capteur
         mesureDistance = new float[modeDistance.sampleSize()];
         mesureTactile = new float[modeTactile.sampleSize()];
         mesureCouleur = new float[modeCouleur.sampleSize()];
     }
 
-    
+// Renvoie la distance mesurée par le capteur ultrason  
     public float getDistance() {
+        // On fait une mesure et on la range dans le tableau
         modeDistance.fetchSample(mesureDistance, 0);
+        // La distance est donnée en mètres
         return mesureDistance[0];
     }
-
+// Renvoie true si le capteur tactile est appuyé
     public boolean estTouche() {
+        // On lit l'état du capteur tactile
         modeTactile.fetchSample(mesureTactile, 0);
+        // La valeur vaut 0 (pas appuyé) ou 1 (appuyé), donc on compare à 0.5
         return mesureTactile[0] > 0.5f;
-    }//o
-
+    }
+// Renvoie le numéro de la couleur détectée
     public int getCouleurID() {
+        // On lit la valeur donnée par le capteur de couleur
         modeCouleur.fetchSample(mesureCouleur, 0);
+        // On arrondit pour obtenir un entier
         return Math.round(mesureCouleur[0]);
     }
 
-    
+ // Vérifie si le robot est sur une ligne blanche 
     public boolean estSurLigneBlanche() {
+        // On fait 3 mesures pour éviter de se tromper sur une seule lecture
         for (int i = 0; i < 3; i++) {
+            // Dès qu'une mesure n'est pas blanche, on s'arrête et on renvoie false
             if (getCouleurID() != ID_BLANC) {
                 return false;
             }
+            // Petite pause de 10 ms avant la mesure suivante
             Delay.msDelay(10);
         }
+        // Les 3 mesures sont blanches, donc on est bien sur la ligne
         return true;
     }
-
+// Ferme tous les capteurs à la fin du programme
     public void fermer() {
+        // Libère le capteur ultrason
         ultrason.close();
+        // Libère le capteur tactile
         tactile.close();
+        // Libère le capteur de couleur
         couleur.close();
     }
 }
