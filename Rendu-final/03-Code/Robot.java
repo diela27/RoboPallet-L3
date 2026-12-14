@@ -4,9 +4,14 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 import lejos.utility.Delay;
-
+/**
+ * Classe principale qui coordonne le robot autonome.
+ * Elle gère la détection des palets, les déplacements, la capture,
+ * la livraison dans la zone de dépôt et le retour au point de départ.
+ */
 public class Robot {
 
+    // Paramètres généraux de rotation, de vitesse et de déplacement.
     private static final float ANGLE_TOUR_COMPLET = 825.0f;
 
     private static final int VITESSE_APPROCHE = 400;
@@ -28,7 +33,7 @@ public class Robot {
     private static final int DUREE_BRAS_MS = 10000;
     private static final int VITESSE_CAPTURE = 400;
     private static final long TIMEOUT_CAPTURE_MS = 15000;
-
+// Paramètres de détection des obstacles et de sécurité ultrasonore.
     private static final float DISTANCE_OBSTACLE = 0.15f;
     private static final int FENETRE_OBSTACLE = 5;
     private static final int LECTURES_OBSTACLE = 2;
@@ -45,7 +50,7 @@ public class Robot {
     private static final int VITESSE_DEGAGEMENT = 400;
 
     private static final boolean FERMER_BRAS_APRES_MUR = false;
-
+// Paramètres utilisés pour rejoindre un mur latéral et la ligne de dépôt.
     private static final float ANGLE_COTE = 90.0f;
     private static final float DISTANCE_MUR_COTE = 0.25f;
     private static final float DISTANCE_MUR_MAX = 2.50f;
@@ -62,7 +67,7 @@ public class Robot {
 
     private static final float RAYON_ZONE_DEPOT = 0.45f;
     private static final float RAYON_ZONE_ECHEC = 0.25f;
-
+// Limites de la mission : nombre de palets, durée, scans et échecs autorisés.
     private static final int NB_PALETS_MAX = 9;
     private static final long DUREE_MAX_MS = 300000;
     private static final long MARGE_FIN_MS = 70000;
@@ -72,7 +77,7 @@ public class Robot {
     private static final int SCANS_MAX = NB_PALETS_MAX;
 
     private static final boolean TEST_ORIENTATION_SEULE = false;
-
+// Représente une cible détectée sur le terrain avec ses coordonnées.
     private static class Cible {
         float x;
         float y;
@@ -84,7 +89,7 @@ public class Robot {
             this.visite = false;
         }
     }
-
+// Mémorise les informations nécessaires pour annuler ou inverser un trajet de livraison.
     private static class TrajetDepot {
         final float xDepart;
         final float yDepart;
@@ -100,7 +105,7 @@ public class Robot {
             capDepart = cap;
         }
     }
-
+ // Dernier trajet de livraison réussi, utilisé pour revenir au point de ramassage.
     private TrajetDepot dernierTrajetDepot;
 
     private Capteur capteur;
@@ -111,10 +116,10 @@ public class Robot {
     private Thread threadBras;
     private boolean brasOuvert = false;
     private boolean murDetecte = false;
-
+// Liste des zones déjà testées ou présentant un échec, à éviter ensuite.
     private ArrayList<float[]> zonesInterdites =
             new ArrayList<float[]>();
-
+ // Initialise les composants principaux du robot : capteurs, moteurs et position.
     public Robot() {
         capteur = new Capteur();
         mouvement = new Mouvement();
@@ -133,7 +138,7 @@ public class Robot {
 
         return angle;
     }
-
+// Effectue un balayage frontal et enregistre les distances mesurées avec leurs angles.
     private ArrayList<Mesure> scanner() {
 
         ArrayList<Mesure> mesures = new ArrayList<Mesure>();
@@ -179,7 +184,7 @@ public class Robot {
 
         return mesures;
     }
-
+// Réalise un balayage précis vers la gauche ou vers la droite autour de l’angle de départ.
     private ArrayList<Mesure> balayerFin(
             boolean versGauche,
             float angleDepart) {
@@ -228,7 +233,7 @@ public class Robot {
 
         return mesures;
     }
-
+ // Compare deux balayages fins pour déterminer le centre de l’objet et corriger l’orientation du robot.
     private float affinerOrientation() {
 
         float demi = LARGEUR_BALAYAGE / 2.0f;
