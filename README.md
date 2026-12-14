@@ -87,8 +87,8 @@ EV effectue un balayage frontal de 160° (de -80° à +80°) à l'aide de son ca
 
 * `README.md` : Page d'accueil et présentation du projet
 * `Rendu-final/` : Les livrables du projet centralisés
-* `src/` : Code source Java (leJOS EV3)
-* `data/` : Fichiers de mesures des scans (`scan1.csv`, `scan2.csv`...)
+* `src/` : Code source Java (leJOS EV3),Version f
+  
 
 ---
 
