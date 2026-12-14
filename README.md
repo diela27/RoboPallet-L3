@@ -1,6 +1,6 @@
 # 🤖 Ramasseur autonome de palets — Robot EV
 
-> **Projet universitaire de robotique autonome (Université Grenoble Alpes — 2026-2027)**  
+> **Projet universitaire de robotique autonome (Université Grenoble Alpes — 2026-2027)   L3 MIASHS**  
 > **Encadrant :** Damien Pellier  
 Professor of Computer Science at Université Grenoble Alpes
 Laboratory of Computer Science of Grenoble (LIG) – UMR 5217
