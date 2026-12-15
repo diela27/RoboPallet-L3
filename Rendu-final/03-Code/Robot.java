@@ -252,8 +252,7 @@ public class Robot {
                 * ANGLE_TOUR_COMPLET / 360.0f;
 
         mouvement.initialiserEncodeurs();
-
-        // On choisit le sens de rotation
+        // On choisit le sens de rotation 
         if (versGauche) {
             mouvement.demarrerRotationScan();
         } else {
